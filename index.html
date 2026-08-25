@@ -1,0 +1,942 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: HRTrends — Landing madre
+-->
+{#
+  ============================================================================
+  HRTrends by Bonda — Landing madre
+  Template HubL para HubSpot (Design Manager > Coded template > HTML + HubL)
+  Construida sobre el sistema visual oficial de HRTrends.
+
+  CÓMO USARLO
+  1) Subí a File Manager las fuentes y los assets de marca y apuntá asset_base:
+     Fuentes  : CerebriSans-Regular / -Bold / -BoldItalic, Moranga-RegularItalic (.woff2)
+     Logos    : hrtrends-apilado-negativo.png, hrtrends-horizontal-negativo.png
+     Universo : fondo-oficial.png, ondas.png, astronauta.png
+     Están en la skill director-de-arte-hrtrends.
+  2) Cargá en File Manager las fotos de las ediciones, los logos de sponsors y
+     las fotos de speakers, y reemplazá las URLs de los arrays de abajo.
+     Las que ya apuntan a /hubfs/ están en este portal y funcionan tal cual.
+  3) form_guid: pegá el GUID del formulario de la waitlist. Si lo dejás vacío,
+     se muestra embebido el formulario compartido de HubSpot.
+
+  REGLAS DE MARCA
+  - Logos con ancho definido y alto automático. No deformar ni recolorear.
+  - No recomponer el lockup apilado juntando wordmark + "by bonda" a mano.
+  - El degradado de fondo es el asset oficial; no recrearlo con CSS.
+  - Las ondas van a ancho completo, sin recortar.
+  - Ningún logo se superpone a la ilustración ni a las estrellas.
+  ============================================================================
+#}
+{% set asset_base   = "https://TU-PORTAL.hubspotusercontent.com/hubfs/XXXXXX/hrtrends" %}
+{% set form_guid    = "" %}
+{% set video_poster = "REEMPLAZAR-POR-URL-DE-LA-FOTO-DE-PORTADA" %}
+
+{% set ediciones   = [
+  {
+    "pais": "Colombia",
+    "nombre": "HRTrends Colombia 2026",
+    "fecha": "17.09.2026",
+    "hora": "8.30 a 13.30 h",
+    "ciudad": "Bogotá",
+    "slug": "/hrtrends-colombia",
+    "estado": "Inscripción abierta",
+    "soon": false,
+    "foto": "SUBIR-A-FILE-MANAGER/foto-colombia.jpg"
+  },
+  {
+    "pais": "Argentina",
+    "nombre": "HRTrends Argentina 2026",
+    "fecha": "13.10.2026",
+    "hora": "8.30 a 13.30 h",
+    "ciudad": "Buenos Aires",
+    "slug": "/hrtrends-argentina",
+    "estado": "Inscripción abierta",
+    "soon": false,
+    "foto": "SUBIR-A-FILE-MANAGER/foto-argentina.jpg"
+  },
+  {
+    "pais": "Chile",
+    "nombre": "HRTrends Chile 2026",
+    "fecha": "06.10.2026",
+    "hora": "9.00 a 12.30 h",
+    "ciudad": "Santiago de Chile",
+    "slug": "/hrtrends-chile",
+    "estado": "Inscripción abierta",
+    "soon": false,
+    "foto": "SUBIR-A-FILE-MANAGER/foto-chile.jpg"
+  }
+] %}
+{% set sponsors    = [
+  {
+    "nombre": "Nespresso",
+    "logo": "https://drive.google.com/thumbnail?id=1d1sDhQIpo1v-ptCfOl6DBQpsAmBPKIBY&sz=w600"
+  },
+  {
+    "nombre": "LG",
+    "logo": "https://drive.google.com/thumbnail?id=1Da_0zNv8GOPsa0-XZyZxfT1h1sMk5e16&sz=w600"
+  },
+  {
+    "nombre": "Falabella Empresas",
+    "logo": "https://drive.google.com/thumbnail?id=1mYI6JV6Qcjx13B7-4vv-f7m7B81SP4UG&sz=w600"
+  },
+  {
+    "nombre": "Uber para Empresas",
+    "logo": "https://drive.google.com/thumbnail?id=1_UFDzBBm6AqNoOMMd1AurYYsFjGJls0S&sz=w600"
+  },
+  {
+    "nombre": "Cabify para Empresas",
+    "logo": "https://drive.google.com/thumbnail?id=1eKSZG0dmXloHSkn-r3g4w_araof_KchJ&sz=w600"
+  },
+  {
+    "nombre": "Samsung",
+    "logo": "https://drive.google.com/thumbnail?id=19cgB4f45_2Gp6VHdmME5wYKyrIpb5KBG&sz=w600"
+  },
+  {
+    "nombre": "Motorola",
+    "logo": "https://drive.google.com/thumbnail?id=1gJ1Uiy3BvRVpt3BQnVu2xS4exgIVpEfx&sz=w600"
+  },
+  {
+    "nombre": "Michael Page",
+    "logo": "https://www.bonda.com/hubfs/Michael%20Page%20(1).png"
+  },
+  {
+    "nombre": "Iberia",
+    "logo": "https://www.bonda.com/hubfs/Iberia_(airline)-Logo.wine.png"
+  },
+  {
+    "nombre": "Deel",
+    "logo": "https://drive.google.com/thumbnail?id=1Qw7YFsW8as1e7UXV82pg75xqJ6B3VLUO&sz=w600"
+  },
+  {
+    "nombre": "Whirlpool",
+    "logo": "https://drive.google.com/thumbnail?id=1nDWSEMbcKHc5qziEmKIk_t7THaHr1N_y&sz=w600"
+  },
+  {
+    "nombre": "Cinemex",
+    "logo": "https://www.bonda.com/hubfs/logo%20cinemex.png"
+  },
+  {
+    "nombre": "Great Place To Work",
+    "logo": "https://drive.google.com/thumbnail?id=1ou9KqsOe7-rVIVAThzcDeG3nhIRzcxE7&sz=w600"
+  },
+  {
+    "nombre": "TECHO",
+    "logo": "https://www.bonda.com/hubfs/LOGO%20TECHO%20COLOR%20(1).png"
+  },
+  {
+    "nombre": "Infobae",
+    "logo": "https://drive.google.com/thumbnail?id=1-qnqw1sL3dQV5wGHNWuELEdT_8VkN4_l&sz=w600"
+  },
+  {
+    "nombre": "VISMA",
+    "logo": "https://drive.google.com/thumbnail?id=15x5czwIVwUVXXNBE-V7fODSCqOzzGe2s&sz=w600"
+  },
+  {
+    "nombre": "Randstad",
+    "logo": "@randstad.png"
+  }
+] %}
+{% set speakers    = [
+  {
+    "nombre": "Jonathan Chávez",
+    "rol": "Regional Human Resources Director",
+    "empresa": "Hilton",
+    "ini": "JC",
+    "foto": "SUBIR-A-FILE-MANAGER/jonathan-chavez.jpg"
+  },
+  {
+    "nombre": "Paula Bavio",
+    "rol": "Manager Total Rewards Cono Sur",
+    "empresa": "Danone",
+    "ini": "PB",
+    "foto": "SUBIR-A-FILE-MANAGER/paula-bavio.png"
+  },
+  {
+    "nombre": "María Seara",
+    "rol": "People Director",
+    "empresa": "Cervecería AB InBev Chile",
+    "ini": "MS",
+    "foto": "SUBIR-A-FILE-MANAGER/maria-seara.png"
+  },
+  {
+    "nombre": "Sabrina Martins",
+    "rol": "Directora de Recursos Humanos",
+    "empresa": "Alsea",
+    "ini": "SM",
+    "foto": "SUBIR-A-FILE-MANAGER/sabrina-martins.jpg"
+  },
+  {
+    "nombre": "Fernanda Flynn Cavalieri",
+    "rol": "Head of People",
+    "empresa": "Mercado Libre",
+    "ini": "FF",
+    "foto": "SUBIR-A-FILE-MANAGER/fernanda-flynn.png"
+  },
+  {
+    "nombre": "Javier Blanco",
+    "rol": "Latin America Head of HR",
+    "empresa": "Uber Eats",
+    "ini": "JB",
+    "foto": "SUBIR-A-FILE-MANAGER/javier-blanco.png"
+  },
+  {
+    "nombre": "Angela Cárdenas Yeogusuku",
+    "rol": "Directora de Capital Humano",
+    "empresa": "Elektra",
+    "ini": "AC",
+    "foto": "SUBIR-A-FILE-MANAGER/angela-cardenas.png"
+  },
+  {
+    "nombre": "Marioly Meza",
+    "rol": "Gerente de Compensaciones y Remuneraciones",
+    "empresa": "WOM",
+    "ini": "MM",
+    "foto": "SUBIR-A-FILE-MANAGER/marioly-meza.png"
+  },
+  {
+    "nombre": "Estefanía Canosa",
+    "rol": "Regional Human Resources Director",
+    "empresa": "Microsoft",
+    "ini": "EC",
+    "foto": "SUBIR-A-FILE-MANAGER/estefania-canosa.png"
+  },
+  {
+    "nombre": "Pablo Manríquez",
+    "rol": "Gerente de Compensaciones",
+    "empresa": "Santander",
+    "ini": "PM",
+    "foto": "SUBIR-A-FILE-MANAGER/pablo-manriquez.png"
+  },
+  {
+    "nombre": "Carolina Eltit",
+    "rol": "Gerente de Recursos Humanos",
+    "empresa": "Saint Gobain",
+    "ini": "CE",
+    "foto": "SUBIR-A-FILE-MANAGER/carolina-eltit.png"
+  },
+  {
+    "nombre": "Ivana Thornton",
+    "rol": "Presidente",
+    "empresa": "Mercer",
+    "ini": "IT",
+    "foto": "SUBIR-A-FILE-MANAGER/ivana-thornton.png"
+  },
+  {
+    "nombre": "Yesenia Vasquez Sulvara",
+    "rol": "People and Culture Manager",
+    "empresa": "Arcos Dorados",
+    "ini": "YV",
+    "foto": "SUBIR-A-FILE-MANAGER/yesenia-vasquez.png"
+  },
+  {
+    "nombre": "Juan Pablo Ariza",
+    "rol": "People Consultant CaLA",
+    "empresa": "Google",
+    "ini": "JP",
+    "foto": "SUBIR-A-FILE-MANAGER/juanpablo-ariza.jpg"
+  },
+  {
+    "nombre": "Isabel de la Carrera",
+    "rol": "Subgerente de Talento y Cultura",
+    "empresa": "Itaú Chile",
+    "ini": "ID",
+    "foto": "SUBIR-A-FILE-MANAGER/isabel-delacarrera.png"
+  },
+  {
+    "nombre": "Juan José Gomez",
+    "rol": "Talent Manager Central America & Andean Region",
+    "empresa": "L'Oréal",
+    "ini": "JJ",
+    "foto": "SUBIR-A-FILE-MANAGER/juanjose-gomez.png"
+  }
+] %}
+{% set testimonios = [
+  {
+    "nombre": "Estefanía Canosa",
+    "rol": "Regional Human Resources Director",
+    "empresa": "Microsoft",
+    "logo": "https://www.bonda.com/hubfs/Logo%20microsoft-29.png",
+    "texto": "HRTrends es un espacio creado para conectar, reflexionar y explorar las tendencias que están moldeando el futuro de Recursos Humanos. Un punto de encuentro para líderes que buscan impulsar la innovación y generar un impacto transformador en sus organizaciones."
+  },
+  {
+    "nombre": "Sabrina Martins",
+    "rol": "Directora de Recursos Humanos",
+    "empresa": "Alsea",
+    "logo": "https://www.bonda.com/hubfs/Landing_HRTrends-plantilla%20assets%20Ediciones%20Anteriores%20y%20Speakers%20(4)-29.png",
+    "texto": "Fue un honor participar de HRTrends Argentina. En Alsea Sudamérica estamos convencidos de que personalizar los beneficios no solo permite adaptarnos a las necesidades de cada colaborador, sino también potenciar su compromiso y motivación para dar lo mejor de sí."
+  },
+  {
+    "nombre": "Sebastián Reynoso",
+    "rol": "TA Shipping Regional Manager",
+    "empresa": "Mercado Libre",
+    "logo": "https://www.bonda.com/hubfs/Mercado_Libre_25_a_os.png",
+    "texto": "Asistir a HRTrends fue una experiencia enriquecedora, tanto a nivel personal como profesional. La excelente organización permitió disfrutar de un evento dinámico y bien estructurado, con temáticas relevantes y actuales, abordadas desde una mirada práctica y con ideas aplicables."
+  }
+] %}
+{% set faq         = [
+  {
+    "q": "¿Cuándo y dónde es HRTrends?",
+    "a": "HRTrends tiene ediciones en distintos países de Latinoamérica a lo largo del año. En 2026 nos encontramos en Colombia, Argentina y Chile. Entrá en la edición que te interese para ver fecha, horario y sede."
+  },
+  {
+    "q": "¿Quiénes pueden asistir?",
+    "a": "Está pensado para líderes y equipos de Recursos Humanos, Talento, Cultura, Compensaciones y Beneficios. El cupo es limitado y cada inscripción está sujeta a confirmación."
+  },
+  {
+    "q": "¿El evento se transmite de forma virtual?",
+    "a": "HRTrends es 100% presencial. Buena parte del valor está en el networking y en las experiencias que se viven en el lugar."
+  },
+  {
+    "q": "¿Las charlas van a quedar grabadas?",
+    "a": "Sí. Después del evento compartimos por mail los contenidos y materiales con todas las personas inscriptas."
+  },
+  {
+    "q": "¿Puedo anotar a alguien de mi equipo?",
+    "a": "Cada persona tiene que inscribirse con su propio mail para recibir su ticket. Compartiles el link de esta página y listo."
+  },
+  {
+    "q": "Me inscribí y no recibí mi ticket. ¿Qué hago?",
+    "a": "Revisá las carpetas de spam y promociones. Si aun así no aparece, escribinos a marketing@bonda.com y te lo reenviamos."
+  },
+  {
+    "q": "¿Cuál es la agenda del evento?",
+    "a": "Cada edición tiene su propia agenda. La vas a encontrar en la landing de la edición y te la enviamos por mail antes del evento."
+  }
+] %}
+
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page_meta.html_title }}</title>
+<meta name="description" content="{{ page_meta.meta_description }}">
+<style>
+@font-face{font-family:'Cerebri Sans';src:url('{{ asset_base }}/CerebriSans-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:'Cerebri Sans';src:url('{{ asset_base }}/CerebriSans-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;}
+@font-face{font-family:'Cerebri Sans';src:url('{{ asset_base }}/CerebriSans-BoldItalic.woff2') format('woff2');font-weight:700;font-style:italic;font-display:swap;}
+@font-face{font-family:'Moranga';src:url('{{ asset_base }}/Moranga-RegularItalic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap;}
+:root{--fondo-oficial:url("{{ asset_base }}/fondo-oficial.png");}
+/* ============================================================
+   HRTrends by Bonda — Landing madre
+   Sistema visual oficial HRTrends. Colores medidos sobre los assets.
+   ============================================================ */
+
+:root{
+  --noche:#181838;
+  --noche-2:#353660;
+  --violeta-profundo:#2C2C54;
+  --violeta-medio:#5848A0;
+  --azul-cielo:#667CAB;
+  --violeta:#8647F9;
+  --lila:#A17AFA;
+  --lila-neg:#C3ACF4;
+  --lavanda:#E3DEF0;
+  --lila-pal:#ECE8FC;
+  --blanco:#FFFFFF;
+  --tinta:#2C2C54;
+  --tinta-2:#5F5C8A;
+  --r:18px;
+  --r-lg:26px;
+  --maxw:1180px;
+  --pad-sec:clamp(72px,8vw,116px);
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:'Cerebri Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--blanco);color:var(--tinta);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+:focus-visible{outline:3px solid var(--violeta);outline-offset:3px;border-radius:6px;}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+.sec{padding:var(--pad-sec) 0;position:relative;}
+.sec-tight{padding-top:0;}
+
+/* ---------- Reveal al hacer scroll ---------- */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,.8,.3,1);}
+.rv.in{opacity:1;transform:none;}
+.ed-grid .rv.in:nth-child(2),.tst-grid .rv.in:nth-child(2){transition-delay:.08s;}
+.ed-grid .rv.in:nth-child(3),.tst-grid .rv.in:nth-child(3){transition-delay:.16s;}
+
+/* ---------- Tipografía ---------- */
+.eyebrow{
+  font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--violeta);margin:0 0 18px;
+}
+.sec-noche .eyebrow{color:var(--lila-neg);}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.022em;line-height:1.06;text-wrap:balance;}
+h1{font-size:clamp(27px,3.1vw,42px);}
+h2{font-size:clamp(30px,3.8vw,48px);}
+h3{font-size:clamp(18px,1.5vw,21px);letter-spacing:-.012em;}
+.rem{
+  font-family:'Moranga',Georgia,serif;font-style:italic;font-weight:400;
+  color:var(--lila-neg);letter-spacing:-.005em;
+}
+.sec-claro .rem,.sec-lila .rem{color:var(--violeta);}
+.hl{color:var(--lila-neg);}
+p{margin:0;line-height:1.62;}
+.lead{font-size:clamp(16px,1.25vw,18.5px);color:var(--tinta-2);max-width:62ch;}
+.sec-noche .lead{color:rgba(255,255,255,.82);}
+.sec-head{max-width:760px;margin-bottom:clamp(40px,4.4vw,60px);}
+.sec-head .lead{margin-top:18px;}
+.sec-head.centro{margin-left:auto;margin-right:auto;text-align:center;}
+.sec-head.centro .lead{margin-left:auto;margin-right:auto;}
+.centro-cta{text-align:center;margin-top:clamp(34px,4vw,52px);}
+
+/* ---------- Botones ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-weight:700;font-size:16px;letter-spacing:-.008em;font-family:inherit;
+  padding:16px 30px;border-radius:999px;border:2px solid transparent;cursor:pointer;
+  transition:transform .18s ease,background .18s ease,box-shadow .18s ease,color .18s ease,border-color .18s ease;
+  white-space:nowrap;
+}
+.btn:hover{transform:translateY(-2px);}
+.btn-primary{background:var(--violeta);color:#fff;box-shadow:0 10px 30px rgba(134,71,249,.34);}
+.btn-primary:hover{background:#9459ff;}
+.btn-outline{background:transparent;color:var(--violeta);border-color:rgba(134,71,249,.45);}
+.btn-outline:hover{background:var(--violeta);color:#fff;border-color:var(--violeta);}
+.btn .arrow{font-size:18px;line-height:1;transition:transform .18s ease;}
+.btn:hover .arrow{transform:translateX(3px);}
+
+/* ---------- Fondo oficial y estrellas ---------- */
+.cielo{position:relative;overflow:hidden;background:var(--noche);}
+.cielo-bg{
+  position:absolute;inset:0;
+  background-image:var(--fondo-oficial);
+  background-size:100% 118%;background-position:top center;background-repeat:no-repeat;
+}
+.cielo-alto .cielo-bg{background-size:100% 420%;}
+/* Estrellas de 4 puntas, solo en los márgenes: nunca detrás del logo ni del texto */
+.estrellas{position:absolute;inset:0;pointer-events:none;z-index:1;}
+.estrellas svg{position:absolute;}
+
+/* ---------- Ondas oficiales: a ancho completo y sin recortar ---------- */
+.ondas-wrap{position:absolute;left:0;right:0;bottom:-1px;z-index:2;pointer-events:none;line-height:0;}
+.ondas-wrap img{width:100%;height:auto;display:block;}
+
+/* ---------- Nav ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:60;border-bottom:1px solid transparent;
+  transition:background .28s ease,border-color .28s ease,backdrop-filter .28s ease;
+}
+.nav.solid{background:rgba(24,24,56,.9);backdrop-filter:blur(16px);border-bottom-color:rgba(255,255,255,.12);}
+.nav-in{display:flex;align-items:center;gap:30px;height:74px;}
+/* Logo apilado en el nav: ancho menor para que las dos líneas entren en la barra */
+.nav-logo{width:150px;height:auto;padding:12px 0;}
+.nav-links{display:flex;gap:28px;margin-left:auto;}
+.nav-links a{font-size:15px;color:rgba(255,255,255,.8);transition:color .18s ease;}
+.nav-links a:hover{color:#fff;}
+.nav .btn{padding:11px 21px;font-size:15px;}
+.nav-burger{display:none;background:none;border:0;color:#fff;font-size:25px;cursor:pointer;padding:6px;margin-left:6px;}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;background:var(--noche);}
+.hero-in{
+  position:relative;z-index:4;text-align:center;
+  padding:calc(74px + clamp(52px,6vw,92px)) 24px clamp(150px,16vw,230px);
+  max-width:880px;margin:0 auto;
+}
+.hero .rem{display:block;font-size:clamp(21px,2.4vw,32px);margin-bottom:12px;}
+/* Lockup apilado oficial: ya incluye "by bonda" */
+.hero-logo{width:clamp(270px,38vw,500px);height:auto;margin:0 auto clamp(28px,3vw,42px);}
+.hero h1{color:#fff;margin-bottom:20px;}
+.hero .lead{margin:0 auto;color:rgba(255,255,255,.86);}
+.hero-ctas{display:flex;justify-content:center;margin-top:34px;}
+
+/* ---------- Secciones ---------- */
+.sec-claro{background:var(--blanco);}
+.sec-lila{background:var(--lila-pal);}
+.sec-noche{position:relative;overflow:hidden;background:var(--noche);color:#fff;}
+.sec-noche.con-ondas{padding-bottom:calc(var(--pad-sec) + clamp(50px,7vw,120px));}
+.sec-noche h2,.sec-noche h3{color:#fff;}
+.sec-noche .wrap{position:relative;z-index:3;}
+
+/* ---------- Ediciones ---------- */
+.ed-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.ed-card{
+  background:#fff;border-radius:var(--r-lg);overflow:hidden;
+  border:1px solid rgba(44,44,84,.1);display:flex;flex-direction:column;
+  box-shadow:0 2px 10px rgba(44,44,84,.05);
+  transition:transform .24s ease,box-shadow .24s ease;
+}
+.ed-card:hover{transform:translateY(-5px);box-shadow:0 24px 54px rgba(44,44,84,.16);}
+.ed-photo{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--noche);}
+.ed-photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+.ed-card:hover .ed-photo img{transform:scale(1.04);}
+.ed-pais{
+  position:absolute;top:15px;left:15px;z-index:2;padding:7px 14px;border-radius:12px;
+  background:rgba(24,24,56,.6);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.6);
+  font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;
+}
+.ed-body{padding:26px 26px 28px;display:flex;flex-direction:column;gap:9px;flex:1;}
+.ed-fecha{font-size:clamp(29px,2.7vw,36px);font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--violeta-profundo);font-variant-numeric:tabular-nums;}
+.ed-fecha.soon{font-family:'Moranga',Georgia,serif;font-style:italic;font-weight:400;color:var(--violeta);font-size:clamp(25px,2.2vw,30px);}
+.ed-hora{font-size:15px;color:var(--tinta-2);}
+.ed-venue{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--violeta-profundo);}
+.ed-venue b{font-weight:700;}
+.ed-estado{
+  display:inline-flex;align-self:flex-start;align-items:center;margin-top:4px;
+  padding:5px 12px;border-radius:999px;background:var(--lila-pal);
+  color:var(--violeta);font-size:12.5px;font-weight:700;
+}
+.ed-btn{margin-top:22px;width:100%;padding:13px 22px;font-size:15px;}
+
+/* ---------- Métricas ---------- */
+.met-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:52px 0 46px;text-align:center;}
+.met b{
+  display:block;font-size:clamp(50px,6.6vw,86px);font-weight:700;
+  letter-spacing:-.045em;line-height:.95;color:#fff;font-variant-numeric:tabular-nums;
+}
+.met span{
+  display:block;margin-top:14px;font-size:clamp(17px,1.5vw,21px);font-weight:700;
+  color:#fff;letter-spacing:-.01em;line-height:1.3;
+}
+.met-cta{text-align:center;}
+
+/* ---------- Video ---------- */
+.video-wrap{max-width:900px;margin:0 auto;}
+.video-frame{
+  position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;
+  border-radius:var(--r-lg);overflow:hidden;cursor:pointer;background:var(--noche);
+  box-shadow:0 26px 64px rgba(44,44,84,.24);
+}
+.video-poster{width:100%;height:100%;object-fit:cover;}
+.video-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,24,56,.32),rgba(24,24,56,.5));}
+.video-wrap iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:var(--r-lg);display:block;box-shadow:0 26px 64px rgba(44,44,84,.24);}
+.play{
+  position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:16px;color:#fff;
+}
+.play-btn{
+  width:80px;height:80px;border-radius:50%;background:var(--violeta);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 14px 40px rgba(134,71,249,.55);transition:transform .22s ease,background .22s ease;
+}
+.play-btn svg{margin-left:5px;}
+.video-frame:hover .play-btn{transform:scale(1.07);background:#9459ff;}
+.play span:last-child{font-size:15px;font-weight:700;font-family:inherit;}
+
+/* ---------- Sponsors ---------- */
+.logo-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:12px;}
+.logo-card{
+  background:#fff;border-radius:var(--r);height:112px;
+  display:flex;align-items:center;justify-content:center;padding:24px;
+  border:1px solid rgba(44,44,84,.08);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.logo-card:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(44,44,84,.1);}
+/* Caja uniforme para todos los logos: mismo alto/ancho máximo y mismo padding */
+.logo-card img{max-height:34px;max-width:118px;width:auto;object-fit:contain;}
+.logo-alt{display:none;font-weight:700;font-size:15px;color:var(--violeta-profundo);text-align:center;line-height:1.25;}
+
+/* ---------- Speakers ---------- */
+.sp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.sp-card{
+  background:#fff;border-radius:var(--r-lg);padding:26px 18px 24px;text-align:center;
+  border:1px solid rgba(44,44,84,.08);
+  display:flex;flex-direction:column;align-items:center;gap:15px;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.sp-card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(44,44,84,.12);}
+.sp-ring{
+  width:112px;height:112px;border-radius:50%;flex:none;padding:4px;
+  background:linear-gradient(150deg,var(--azul-cielo) 0%,var(--lila) 52%,var(--violeta) 100%);
+  display:flex;align-items:center;justify-content:center;
+}
+.sp-photo{
+  width:100%;height:100%;border-radius:50%;overflow:hidden;
+  background:linear-gradient(160deg,#F3F0FE 0%,#DBD2FA 100%);
+  display:flex;align-items:center;justify-content:center;
+}
+.sp-photo img{width:100%;height:100%;object-fit:cover;}
+.sp-photo b{font-size:28px;font-weight:700;color:var(--violeta);letter-spacing:-.02em;}
+/* Nombre en violeta Regular, rol en Bold más chico (convención del sistema) */
+.sp-name{font-size:17px;font-weight:400;color:var(--violeta);line-height:1.25;}
+.sp-role{font-size:12.5px;font-weight:700;color:var(--violeta-medio);line-height:1.4;margin-top:6px;}
+.sp-co{display:block;font-weight:400;color:var(--tinta-2);margin-top:3px;}
+
+/* ---------- Testimonios ---------- */
+.tst-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.tst{
+  background:var(--lila-pal);border-radius:var(--r-lg);padding:30px 28px;margin:0;
+  display:flex;flex-direction:column;gap:22px;
+}
+.tst p{
+  font-size:clamp(16.5px,1.35vw,18.5px);line-height:1.55;color:var(--violeta-profundo);
+  font-weight:700;letter-spacing:-.012em;flex:1;
+}
+.tst-who{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;border-top:1px solid rgba(44,44,84,.12);}
+.tst-meta b{display:block;font-size:15px;font-weight:700;color:var(--violeta-profundo);}
+.tst-meta span{display:block;font-size:12.5px;font-weight:400;color:var(--tinta-2);margin-top:3px;}
+.tst-logo{max-height:22px;max-width:94px;width:auto;object-fit:contain;flex:none;background:#fff;padding:9px 13px;border-radius:10px;box-sizing:content-box;box-shadow:0 2px 6px rgba(44,44,84,.08);}
+
+/* ---------- Form ---------- */
+.form-grid{display:grid;grid-template-columns:1fr 1.02fr;gap:clamp(32px,4.5vw,60px);align-items:center;}
+.form-side ul{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-direction:column;gap:13px;}
+.form-side li{display:flex;align-items:flex-start;gap:12px;font-size:16px;color:rgba(255,255,255,.88);}
+.tick{
+  width:22px;height:22px;border-radius:50%;background:var(--violeta);flex:none;margin-top:2px;
+  display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;font-weight:700;
+}
+.form-card{background:#fff;border-radius:var(--r-lg);padding:12px;box-shadow:0 28px 70px rgba(10,10,35,.42);overflow:hidden;}
+.hs-embed{width:100%;height:540px;border:0;display:block;border-radius:calc(var(--r-lg) - 12px);}
+
+/* ---------- FAQ ---------- */
+.faq-list{display:flex;flex-direction:column;gap:9px;max-width:880px;margin:0 auto;}
+.faq-item{background:var(--lila-pal);border-radius:var(--r);overflow:hidden;transition:box-shadow .2s ease;}
+.faq-item[open]{box-shadow:0 10px 30px rgba(44,44,84,.1);}
+.faq-item summary{
+  list-style:none;cursor:pointer;padding:21px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  font-weight:700;font-size:16px;letter-spacing:-.012em;color:var(--violeta-profundo);
+}
+.faq-item summary::-webkit-details-marker{display:none;}
+.faq-item summary:hover{color:var(--violeta);}
+.faq-ico{
+  width:27px;height:27px;border-radius:50%;flex:none;background:#fff;color:var(--violeta);
+  display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;
+  transition:transform .22s ease,background .22s ease,color .22s ease;
+}
+.faq-item[open] .faq-ico{transform:rotate(45deg);background:var(--violeta);color:#fff;}
+.faq-item .ans{padding:0 24px 22px;font-size:15px;line-height:1.65;color:var(--tinta-2);max-width:72ch;}
+
+/* ---------- Footer ---------- */
+.footer{position:relative;background:var(--lila-pal);color:var(--tinta);padding:clamp(56px,6vw,80px) 0 36px;}
+.foot-top{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap;margin-bottom:44px;}
+.foot-logo{width:230px;height:auto;}
+.foot-links{display:flex;gap:52px;flex-wrap:wrap;}
+.foot-col h4{margin:0 0 15px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--violeta);font-weight:700;}
+.foot-col a{display:block;font-size:15px;color:var(--tinta-2);margin-bottom:10px;transition:color .18s ease;}
+.foot-col a:hover{color:var(--violeta);}
+.foot-bottom{padding-top:26px;border-top:1px solid rgba(44,44,84,.14);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--tinta-2);}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1000px){
+  .sp-grid{grid-template-columns:repeat(3,1fr);}
+  .ed-grid,.tst-grid,.met-grid{grid-template-columns:1fr 1fr;}
+  .form-grid{grid-template-columns:1fr;}
+  .nav-in{position:relative;}
+  .nav .btn{margin-left:auto;}
+  .nav-burger{display:block;}
+  .nav-links{
+    display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;
+    padding:8px 24px 18px;background:rgba(24,24,56,.97);backdrop-filter:blur(16px);
+    border-bottom:1px solid rgba(255,255,255,.12);
+  }
+  .nav-links.open{display:flex;}
+  .nav-links a{padding:13px 0;font-size:17px;}
+}
+@media (max-width:680px){
+  .nav-in{height:64px;}
+  .nav-logo{width:168px;}
+  .nav .btn{padding:10px 17px;font-size:14px;}
+  .sp-grid,.logo-wall{grid-template-columns:1fr 1fr;}
+  .ed-grid,.tst-grid,.met-grid{grid-template-columns:1fr;}
+  .hero-ctas .btn{width:100%;}
+  .hero-in{padding-bottom:clamp(150px,34vw,210px);}
+  .foot-links{gap:30px;}
+  .foot-logo{width:200px;}
+  .hs-embed{height:640px;}
+  .tst-who{flex-direction:column;align-items:flex-start;gap:12px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;}
+  html{scroll-behavior:auto;}
+  .rv{opacity:1;transform:none;}
+}
+
+.hs_cos_wrapper{display:block;}
+.eyebrow .hs_cos_wrapper,h1 .hs_cos_wrapper,h2 .hs_cos_wrapper,h3 .hs_cos_wrapper,.btn .hs_cos_wrapper,.rem .hs_cos_wrapper{display:contents;}
+</style>
+{{ standard_header_includes }}
+</head>
+<body class="hrtrends-madre">
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" aria-label="HRTrends by Bonda"><img class="nav-logo" src="{{ asset_base }}/hrtrends-solo-negativo.png" alt="HRTrends by Bonda"></a>
+    <nav class="nav-links"><a href="#ediciones">Ediciones</a><a href="#speakers">Speakers</a><a href="#sponsors">Sponsors</a><a href="#faq">FAQ</a></nav>
+    <a class="btn btn-primary" href="#form">{% text "nav_cta" label="Nav · Botón", value="Quiero ser parte" %}</a>
+    <button class="nav-burger" aria-label="Menú" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<section class="hero cielo cielo-alto" id="top">
+  <div class="cielo-bg"></div><div class="estrellas" aria-hidden="true"><svg style="left:5%;top:20%;width:14px;height:14px;opacity:0.45" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 0c0 6.6 5.4 12 12 12-6.6 0-12 5.4-12 12 0-6.6-5.4-12-12-12 6.6 0 12-5.4 12-12z"/></svg><svg style="left:11%;top:46%;width:9px;height:9px;opacity:0.3" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 0c0 6.6 5.4 12 12 12-6.6 0-12 5.4-12 12 0-6.6-5.4-12-12-12 6.6 0 12-5.4 12-12z"/></svg><svg style="left:7%;top:68%;width:12px;height:12px;opacity:0.34" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 0c0 6.6 5.4 12 12 12-6.6 0-12 5.4-12 12 0-6.6-5.4-12-12-12 6.6 0 12-5.4 12-12z"/></svg><svg style="left:16%;top:11%;width:10px;height:10px;opacity:0.32" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 0c0 6.6 5.4 12 12 12-6.6 0-12 5.4-12 12 0-6.6-5.4-12-12-12 6.6 0 12-5.4 12-12z"/></svg><svg style="left:89%;top:16%;width:16px;height:16px;opacity:0.45" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 0c0 6.6 5.4 12 12 12-6.6 0-12 5.4-12 12 0-6.6-5.4-12-12-12 6.6 0 12-5.4 12-12z"/></svg><svg style="left:94%;top:40%;width:10px;height:10px;opacity:0.3" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 0c0 6.6 5.4 12 12 12-6.6 0-12 5.4-12 12 0-6.6-5.4-12-12-12 6.6 0 12-5.4 12-12z"/></svg><svg style="left:85%;top:62%;width:12px;height:12px;opacity:0.36" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 0c0 6.6 5.4 12 12 12-6.6 0-12 5.4-12 12 0-6.6-5.4-12-12-12 6.6 0 12-5.4 12-12z"/></svg><svg style="left:79%;top:27%;width:9px;height:9px;opacity:0.28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 0c0 6.6 5.4 12 12 12-6.6 0-12 5.4-12 12 0-6.6-5.4-12-12-12 6.6 0 12-5.4 12-12z"/></svg></div>
+  <div class="hero-in">
+    <span class="rem">{% richtext "hero_rem" label="Hero · Remate Moranga", html='Descubre' %}</span>
+    <img class="hero-logo" src="{{ asset_base }}/hrtrends-apilado-negativo.png" alt="HRTrends by Bonda">
+    <h1>{% richtext "hero_title" label="Hero · Titular", html='El evento de tendencias en Recursos Humanos <span class="hl">número 1</span> de Latinoamérica' %}</h1>
+    <p class="lead">{% richtext "hero_sub" label="Hero · Bajada", html='El punto de encuentro de la comunidad de Recursos Humanos de Latinoamérica. Un ciclo de eventos exclusivo donde los líderes que están transformando la experiencia de las personas se encuentran, se inspiran y conectan.' %}</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#form">{% text "hero_cta" label="Hero · CTA", value="Quiero ser parte" %}<span class="arrow">→</span></a>
+    </div>
+  </div>
+  <div class="ondas-wrap" aria-hidden="true"><img src="{{ asset_base }}/ondas.png" alt=""></div>
+</section>
+
+<section class="sec sec-claro" id="ediciones">
+  <div class="wrap">
+    <div class="sec-head centro rv">
+      <p class="eyebrow">{% text "ed_eyebrow" label="Ediciones · Volanta", value="AGENDA 2026" %}</p>
+      <h2>{% richtext "ed_title" label="Ediciones · Titular", html='Conocé las próximas ediciones de <em class="rem">HRTrends 2026</em>' %}</h2>
+    </div>
+    <div class="ed-grid">
+      {% for ed in ediciones %}
+      <article class="ed-card rv">
+        <div class="ed-photo">
+          <img src="{{ ed.foto }}" alt="HRTrends {{ ed.pais }}" loading="lazy">
+          <span class="ed-pais">{{ ed.pais }}</span>
+        </div>
+        <div class="ed-body">
+          <span class="ed-fecha{% if ed.soon %} soon{% endif %}">{{ ed.fecha }}</span>
+          <span class="ed-hora">{{ ed.hora }}</span>
+          <span class="ed-venue"><svg class="pin" width="14" height="17" viewBox="0 0 15 18" fill="none" aria-hidden="true"><path d="M7.5 0C3.36 0 0 3.36 0 7.5 0 13.13 7.5 18 7.5 18S15 13.13 15 7.5C15 3.36 11.64 0 7.5 0Z" fill="#8647F9"/><circle cx="7.5" cy="7.3" r="2.7" fill="#fff"/></svg><span><b>{{ ed.ciudad }}</b></span></span>
+          <span class="ed-estado">{{ ed.estado }}</span>
+          <a class="btn btn-outline ed-btn" href="{{ ed.slug }}">Ver la edición <span class="arrow">→</span></a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-noche con-ondas cielo cielo-alto" id="comunidad">
+  <div class="cielo-bg"></div><div class="estrellas" aria-hidden="true"><svg style="left:5%;top:20%;width:14px;height:14px;opacity:0.45" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 0c0 6.6 5.4 12 12 12-6.6 0-12 5.4-12 12 0-6.6-5.4-12-12-12 6.6 0 12-5.4 12-12z"/></svg><svg style="left:11%;top:46%;width:9px;height:9px;opacity:0.3" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 0c0 6.6 5.4 12 12 12-6.6 0-12 5.4-12 12 0-6.6-5.4-12-12-12 6.6 0 12-5.4 12-12z"/></svg><svg style="left:7%;top:68%;width:12px;height:12px;opacity:0.34" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 0c0 6.6 5.4 12 12 12-6.6 0-12 5.4-12 12 0-6.6-5.4-12-12-12 6.6 0 12-5.4 12-12z"/></svg><svg style="left:16%;top:11%;width:10px;height:10px;opacity:0.32" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 0c0 6.6 5.4 12 12 12-6.6 0-12 5.4-12 12 0-6.6-5.4-12-12-12 6.6 0 12-5.4 12-12z"/></svg><svg style="left:89%;top:16%;width:16px;height:16px;opacity:0.45" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 0c0 6.6 5.4 12 12 12-6.6 0-12 5.4-12 12 0-6.6-5.4-12-12-12 6.6 0 12-5.4 12-12z"/></svg><svg style="left:94%;top:40%;width:10px;height:10px;opacity:0.3" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 0c0 6.6 5.4 12 12 12-6.6 0-12 5.4-12 12 0-6.6-5.4-12-12-12 6.6 0 12-5.4 12-12z"/></svg><svg style="left:85%;top:62%;width:12px;height:12px;opacity:0.36" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 0c0 6.6 5.4 12 12 12-6.6 0-12 5.4-12 12 0-6.6-5.4-12-12-12 6.6 0 12-5.4 12-12z"/></svg><svg style="left:79%;top:27%;width:9px;height:9px;opacity:0.28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 0c0 6.6 5.4 12 12 12-6.6 0-12 5.4-12 12 0-6.6-5.4-12-12-12 6.6 0 12-5.4 12-12z"/></svg></div>
+  <div class="wrap">
+    <div class="sec-head centro rv">
+      <p class="eyebrow">{% text "met_eyebrow" label="Métricas · Volanta", value="SÉ PARTE DE LA EXPERIENCIA" %}</p>
+      <h2>{% richtext "met_title" label="Métricas · Titular", html='Una comunidad de HR que ya <em class="rem">se encontró</em>' %}</h2>
+    </div>
+    <div class="met-grid">
+      <div class="met rv">
+        <b class="cuenta" data-to="10000" data-pre="+">+10.000</b>
+        <span>asistentes</span>
+      </div>
+      <div class="met rv">
+        <b class="cuenta" data-to="100" data-pre="+">+100</b>
+        <span>speakers internacionales</span>
+      </div>
+      <div class="met rv">
+        <b class="cuenta" data-to="100" data-pre="+">+100</b>
+        <span>sponsors proveedores de HR</span>
+      </div>
+    </div>
+    <div class="met-cta rv">
+      <a class="btn btn-primary" href="#form">{% text "met_cta" label="Métricas · CTA", value="Quiero ser parte" %}<span class="arrow">→</span></a>
+    </div>
+  </div>
+  <div class="ondas-wrap" aria-hidden="true"><img src="{{ asset_base }}/ondas.png" alt=""></div>
+</section>
+
+<section class="sec sec-claro" id="video">
+  <div class="wrap">
+    <div class="sec-head centro rv">
+      <p class="eyebrow">{% text "vid_eyebrow" label="Video · Volanta", value="REVIVE LA ÚLTIMA EDICIÓN" %}</p>
+      <h2>{% richtext "vid_title" label="Video · Titular", html='Así se vive <em class="rem">HRTrends</em>' %}</h2>
+      <p class="lead">{% richtext "vid_p" label="Video · Texto", html='Charlas, networking y experiencias con más de 1.000 líderes de Recursos Humanos.' %}</p>
+    </div>
+    <div class="video-wrap rv">
+      <button class="video-frame" id="video-play" data-yt="Buz4zPpTCYg" aria-label="Reproducir el recap de HRTrends">
+        <img class="video-poster" src="{{ video_poster }}" alt="Público en HRTrends">
+        <span class="video-scrim"></span>
+        <span class="play"><span class="play-btn"><svg width="26" height="30" viewBox="0 0 26 30" fill="none" aria-hidden="true"><path d="M25 13.27a2 2 0 0 1 0 3.46L3 29.4A2 2 0 0 1 0 27.66V2.34A2 2 0 0 1 3 .6l22 12.67Z" fill="#fff"/></svg></span><span>Ver el recap</span></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-lila" id="sponsors">
+  <div class="wrap">
+    <div class="sec-head centro rv">
+      <p class="eyebrow">{% text "spo_eyebrow" label="Sponsors · Volanta", value="SPONSORS" %}</p>
+      <h2>{% richtext "spo_title" label="Sponsors · Titular", html='Conoce a nuestros <em class="rem">sponsors</em>' %}</h2>
+      <p class="lead">{% richtext "spo_p" label="Sponsors · Texto", html='Más de 100 empresas de distintas industrias han sido parte de HRTrends, presentando sus soluciones ante más de 1.000 líderes de Recursos Humanos.' %}</p>
+    </div>
+    <div class="logo-wall">
+      {% for sp in sponsors %}
+      <div class="logo-card rv">
+        {% if sp.logo %}<img src="{{ sp.logo }}" alt="{{ sp.nombre }}" loading="lazy">
+        {% else %}<span>{{ sp.nombre }}</span>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    <div class="centro-cta rv">
+      <a class="btn btn-primary" href="https://share.hsforms.com/1dAmvB5jIRKapDW88j-Xf1wd24qy" target="_blank" rel="noopener">{% text "spo_cta" label="Sponsors · CTA", value="Quiero ser sponsor" %}<span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-claro" id="speakers">
+  <div class="wrap">
+    <div class="sec-head centro rv">
+      <p class="eyebrow">{% text "spk_eyebrow" label="Speakers · Volanta", value="SPEAKERS INTERNACIONALES" %}</p>
+      <h2>{% richtext "spk_title" label="Speakers · Titular", html='Speakers que participaron de <em class="rem">HRTrends</em>' %}</h2>
+      <p class="lead">{% richtext "spk_p" label="Speakers · Texto", html='Referentes de las organizaciones que están redefiniendo la experiencia de las personas en Latinoamérica.' %}</p>
+    </div>
+    <div class="sp-grid">
+      {% for s in speakers %}
+      <article class="sp-card rv">
+        <span class="sp-ring"><span class="sp-photo">
+          {% if s.foto %}<img src="{{ s.foto }}" alt="{{ s.nombre }}" loading="lazy">{% else %}<b>{{ s.ini }}</b>{% endif %}
+        </span></span>
+        <div>
+          <div class="sp-name">{{ s.nombre }}</div>
+          <div class="sp-role">{{ s.rol }}{% if s.empresa %}<span class="sp-co">{{ s.empresa }}</span>{% endif %}</div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-claro sec-tight" id="testimonios">
+  <div class="wrap">
+    <div class="sec-head centro rv">
+      <p class="eyebrow">{% text "tst_eyebrow" label="Testimonios · Volanta", value="TESTIMONIOS" %}</p>
+      <h2>{% richtext "tst_title" label="Testimonios · Titular", html='Qué dicen los asistentes de <em class="rem">HRTrends</em>' %}</h2>
+    </div>
+    <div class="tst-grid">
+      {% for t in testimonios %}
+      <figure class="tst rv">
+        <p>{{ t.texto }}</p>
+        <figcaption class="tst-who">
+          <span class="tst-meta"><b>{{ t.nombre }}</b><span>{{ t.rol }}</span></span>
+          {% if t.logo %}<img class="tst-logo" src="{{ t.logo }}" alt="{{ t.empresa }}" loading="lazy">{% endif %}
+        </figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-noche con-ondas cielo cielo-alto" id="form">
+  <div class="cielo-bg"></div><div class="estrellas" aria-hidden="true"><svg style="left:5%;top:20%;width:14px;height:14px;opacity:0.45" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 0c0 6.6 5.4 12 12 12-6.6 0-12 5.4-12 12 0-6.6-5.4-12-12-12 6.6 0 12-5.4 12-12z"/></svg><svg style="left:11%;top:46%;width:9px;height:9px;opacity:0.3" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 0c0 6.6 5.4 12 12 12-6.6 0-12 5.4-12 12 0-6.6-5.4-12-12-12 6.6 0 12-5.4 12-12z"/></svg><svg style="left:7%;top:68%;width:12px;height:12px;opacity:0.34" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 0c0 6.6 5.4 12 12 12-6.6 0-12 5.4-12 12 0-6.6-5.4-12-12-12 6.6 0 12-5.4 12-12z"/></svg><svg style="left:16%;top:11%;width:10px;height:10px;opacity:0.32" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 0c0 6.6 5.4 12 12 12-6.6 0-12 5.4-12 12 0-6.6-5.4-12-12-12 6.6 0 12-5.4 12-12z"/></svg><svg style="left:89%;top:16%;width:16px;height:16px;opacity:0.45" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 0c0 6.6 5.4 12 12 12-6.6 0-12 5.4-12 12 0-6.6-5.4-12-12-12 6.6 0 12-5.4 12-12z"/></svg><svg style="left:94%;top:40%;width:10px;height:10px;opacity:0.3" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 0c0 6.6 5.4 12 12 12-6.6 0-12 5.4-12 12 0-6.6-5.4-12-12-12 6.6 0 12-5.4 12-12z"/></svg><svg style="left:85%;top:62%;width:12px;height:12px;opacity:0.36" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 0c0 6.6 5.4 12 12 12-6.6 0-12 5.4-12 12 0-6.6-5.4-12-12-12 6.6 0 12-5.4 12-12z"/></svg><svg style="left:79%;top:27%;width:9px;height:9px;opacity:0.28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 0c0 6.6 5.4 12 12 12-6.6 0-12 5.4-12 12 0-6.6-5.4-12-12-12 6.6 0 12-5.4 12-12z"/></svg></div>
+  <div class="wrap form-grid">
+    <div class="form-side rv">
+      <p class="eyebrow">{% text "frm_eyebrow" label="Form · Volanta", value="SÉ PARTE" %}</p>
+      <h2>{% richtext "frm_title" label="Form · Titular", html='¿Quieres ser parte de <em class="rem">HRTrends</em>?' %}</h2>
+      <p class="lead">{% richtext "frm_p" label="Form · Texto", html='Completa tus datos e ingresarás a la waitlist.' %}</p>
+      <ul><li><span class="tick">✓</span>Charlas de referentes de RR.HH. de toda la región</li><li><span class="tick">✓</span>Networking con líderes de más de 500 empresas</li><li><span class="tick">✓</span>Desayuno, experiencias y sorteos durante todo el evento</li></ul>
+    </div>
+    <div class="form-card rv">{% if form_guid %}{% form "form_general" label="Formulario general HRTrends", form_to_use=form_guid, title="", response_response_type="inline", response_message="<p>¡Listo! Te vamos a escribir con toda la info.</p>" %}{% else %}<iframe class="hs-embed" src="https://share.hsforms.com/1q2g4pL9ERRG2Y-MFodYTAAd24qy" title="Formulario HRTrends" loading="lazy"></iframe>{% endif %}</div>
+  </div>
+  <div class="ondas-wrap" aria-hidden="true"><img src="{{ asset_base }}/ondas.png" alt=""></div>
+</section>
+
+<section class="sec sec-claro" id="faq">
+  <div class="wrap">
+    <div class="sec-head centro rv">
+      <p class="eyebrow">{% text "faq_eyebrow" label="FAQ · Volanta", value="PREGUNTAS FRECUENTES" %}</p>
+      <h2>{% richtext "faq_title" label="FAQ · Titular", html='Todo lo que necesitás <em class="rem">saber</em>' %}</h2>
+    </div>
+    <div class="faq-list">
+      {% for f in faq %}
+      <details class="faq-item">
+        <summary>{{ f.q }}<span class="faq-ico">+</span></summary>
+        <div class="ans">{{ f.a }}</div>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <img class="foot-logo" src="{{ asset_base }}/hrtrends-apilado-color.png" alt="HRTrends by Bonda">
+      <div class="foot-links">
+        <div class="foot-col">
+          <h4>Ediciones 2026</h4>
+          <a href="/hrtrends-colombia">HRTrends Colombia</a>
+          <a href="/hrtrends-argentina">HRTrends Argentina</a>
+          <a href="/hrtrends-chile">HRTrends Chile</a>
+        </div>
+        <div class="foot-col">
+          <h4>El evento</h4>
+          <a href="#speakers">Speakers</a>
+          <a href="#sponsors">Sponsors</a>
+          <a href="#faq">Preguntas frecuentes</a>
+        </div>
+        <div class="foot-col">
+          <h4>Bonda</h4>
+          <a href="https://bonda.com" target="_blank" rel="noopener">bonda.com</a>
+          <a href="https://share.hsforms.com/1dAmvB5jIRKapDW88j-Xf1wd24qy" target="_blank" rel="noopener">Quiero ser sponsor</a>
+          <a href="#form">Quiero ser parte</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Bonda. HRTrends es una marca de Bonda.</span>
+      <span>Creamos puentes. Establecemos relaciones. Inspiramos pertenencia y bienestar.</span>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  var onScroll=function(){ nav.classList.toggle('solid', window.scrollY>24); };
+  onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Reveal al entrar en pantalla */
+  var revs = document.querySelectorAll('.rv');
+  if (reduce || !('IntersectionObserver' in window)) {
+    revs.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {rootMargin:'0px 0px -12% 0px', threshold:0.08});
+    revs.forEach(function(el){ io.observe(el); });
+  }
+
+  /* Contadores 0 -> valor final */
+  var fmt = function(n){ return n.toLocaleString('es-AR'); };
+  var run = function(el){
+    var to = parseInt(el.dataset.to,10), pre = el.dataset.pre || '';
+    if (reduce) { el.textContent = pre + fmt(to); return; }
+    var dur = 1600, t0 = null;
+    var step = function(t){
+      if(!t0) t0 = t;
+      var p = Math.min((t - t0)/dur, 1);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = pre + fmt(Math.round(to * e));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    el.textContent = pre + '0';
+    requestAnimationFrame(step);
+  };
+  var nums = document.querySelectorAll('.cuenta');
+  if (!('IntersectionObserver' in window)) { nums.forEach(run); }
+  else {
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ run(e.target); io2.unobserve(e.target); } });
+    }, {threshold:0.5});
+    nums.forEach(function(el){ io2.observe(el); });
+  }
+
+  /* Video: la portada carga el reproductor al hacer clic */
+  var vp = document.getElementById('video-play');
+  if (vp) vp.addEventListener('click', function(){
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + vp.dataset.yt + '?autoplay=1&rel=0';
+    f.title = 'Recap HRTrends';
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    f.setAttribute('allowfullscreen','');
+    vp.parentNode.replaceChild(f, vp);
+  });
+})();
+</script>
+{{ standard_footer_includes }}
+</body>
+</html>
